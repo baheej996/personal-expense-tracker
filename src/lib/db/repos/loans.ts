@@ -30,7 +30,7 @@ export async function createLoanRecord(userId: string, input: LoanInput): Promis
       .single();
 
     if (error || !data) {
-      throw new Error(error?.message || "Failed to save loan record.");
+      throw new Error(error?.message || "Failed to save debt record.");
     }
     return mapLoan(data as DbLoanRow);
   }
@@ -79,7 +79,7 @@ export async function updateLoanRecord(
       .single();
 
     if (error || !data) {
-      throw new Error(error?.message || "Loan record not found.");
+      throw new Error(error?.message || "Debt record not found.");
     }
     return mapLoan(data as DbLoanRow);
   }
@@ -104,7 +104,7 @@ export async function updateLoanRecord(
     );
 
   if (res.changes === 0) {
-    throw new Error("Loan record not found.");
+    throw new Error("Debt record not found.");
   }
 
   const row = db
@@ -128,6 +128,6 @@ export async function deleteLoanRecord(userId: string, loanId: string): Promise<
   const db = getSqliteDb();
   const res = db.prepare("DELETE FROM loans WHERE id = ? AND user_id = ?").run(loanId, userId);
   if (res.changes === 0) {
-    throw new Error("Loan record not found.");
+    throw new Error("Debt record not found.");
   }
 }

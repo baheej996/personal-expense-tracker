@@ -133,9 +133,9 @@ export async function apiCreateLoan(payload: LoanInputPayload) {
   const json = await jsonRequest<{ loan?: Loan }>(
     "/api/loans",
     { method: "POST", headers: jsonHeaders, body: JSON.stringify(payload) },
-    "Failed to record loan."
+    "Failed to record debt."
   );
-  if (!json.loan) throw new Error(json.error || "Failed to record loan.");
+  if (!json.loan) throw new Error(json.error || "Failed to record debt.");
   return json.loan;
 }
 
@@ -143,9 +143,9 @@ export async function apiUpdateLoan(id: string, payload: LoanInputPayload) {
   const json = await jsonRequest<{ loan?: Loan }>(
     `/api/loans/${id}`,
     { method: "PATCH", headers: jsonHeaders, body: JSON.stringify(payload) },
-    "Failed to update loan."
+    "Failed to update debt."
   );
-  if (!json.loan) throw new Error(json.error || "Failed to update loan.");
+  if (!json.loan) throw new Error(json.error || "Failed to update debt.");
   return json.loan;
 }
 
@@ -153,7 +153,7 @@ export async function apiDeleteLoan(id: string) {
   await jsonRequest<{ ok?: boolean }>(
     `/api/loans/${id}`,
     { method: "DELETE" },
-    "Failed to delete loan."
+    "Failed to delete debt."
   );
 }
 

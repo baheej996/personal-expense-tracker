@@ -119,7 +119,7 @@ export default function TransactionsPage() {
         amount: ln.amount,
         description: ln.description,
         label: `${LOAN_PERSON_PREFIX[ln.kind]} ${ln.person}`,
-        subLabel: LOAN_KIND_LABELS.get(ln.kind) ?? "Loan",
+        subLabel: LOAN_KIND_LABELS.get(ln.kind) ?? "Debt",
         raw: ln,
       })),
     ],
@@ -327,7 +327,7 @@ export default function TransactionsPage() {
         title="Delete Transaction"
         description={
           deleteTarget
-            ? `Are you sure you want to delete this ${deleteTarget.type === "loan" ? "loan entry" : deleteTarget.type} "${
+            ? `Are you sure you want to delete this ${deleteTarget.type === "loan" ? "debt entry" : deleteTarget.type} "${
                 deleteTarget.description || deleteTarget.label
               }" (${formatINR(deleteTarget.amount)}) on ${formatDateDisplay(
                 deleteTarget.date

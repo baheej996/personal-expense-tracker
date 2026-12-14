@@ -87,7 +87,7 @@ export function BackupRestoreSection() {
       ...loans.map((ln) =>
         [
           ln.date,
-          "Loan",
+          "Debt",
           `${ln.kind} (${ln.person})`,
           ln.description || "",
           "-",
@@ -247,7 +247,7 @@ export function BackupRestoreSection() {
             Export Financial Records
           </h2>
           <p className="mt-1 text-xs text-slate-500">
-            Download all expenses, income, transfers, and loans as CSV or a complete
+            Download all expenses, income, transfers, and debts as CSV or a complete
             JSON backup.
           </p>
 
@@ -306,7 +306,7 @@ export function BackupRestoreSection() {
                 {pendingBackup.version === 2 &&
                   `, ${pendingBackup.incomes?.length ?? 0} incomes, ${
                     pendingBackup.transfers?.length ?? 0
-                  } transfers, ${pendingBackup.loans?.length ?? 0} loan entries`}
+                  } transfers, ${pendingBackup.loans?.length ?? 0} debt entries`}
               </p>
               <div className="flex flex-wrap gap-3 text-xs">
                 <label className="flex items-center gap-1.5 text-slate-700">
@@ -359,7 +359,7 @@ export function BackupRestoreSection() {
       <ConfirmDialog
         open={confirmReplaceOpen}
         title="Replace All Existing Data?"
-        description="Restoring in Replace mode will delete all your current expenses, incomes, transfers, loans, budgets, savings goals, and custom categories before importing the backup. This cannot be undone."
+        description="Restoring in Replace mode will delete all your current expenses, incomes, transfers, debts, budgets, savings goals, and custom categories before importing the backup. This cannot be undone."
         confirmLabel="Replace & Restore"
         loading={restoring}
         onConfirm={() => executeRestore("replace")}

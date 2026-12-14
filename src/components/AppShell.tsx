@@ -28,7 +28,7 @@ const NAV_ITEMS = [
   { label: "Dashboard", href: "/", icon: LayoutDashboard, isAdd: false },
   { label: "Add Transaction", href: "/add", icon: PlusCircle, isAdd: true },
   { label: "Transactions", href: "/transactions", icon: ListOrdered, isAdd: false },
-  { label: "Loans & Debts", href: "/loans", icon: HandCoins, isAdd: false },
+  { label: "Debts", href: "/debts", icon: HandCoins, isAdd: false },
   { label: "Monthly Reports", href: "/reports", icon: BarChart3, isAdd: false },
   { label: "Budget & Savings", href: "/budget", icon: PiggyBank, isAdd: false },
   { label: "Settings", href: "/settings", icon: Settings, isAdd: false },
@@ -343,9 +343,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           Add
         </button>
         <Link
-          href="/loans"
+          href="/debts"
           className={`flex flex-col items-center gap-0.5 rounded-xl px-2.5 py-1.5 text-[11px] font-medium transition-colors ${
-            pathname === "/loans"
+            pathname === "/debts"
               ? "bg-indigo-50 text-indigo-600"
               : "text-slate-500 hover:text-slate-800"
           }`}

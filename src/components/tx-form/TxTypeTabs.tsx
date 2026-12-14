@@ -70,7 +70,7 @@ export function TxTypeTabs({
         }`}
       >
         <HandCoins className="h-3.5 w-3.5" />
-        Loan
+        Debt
       </button>
     </div>
   );

@@ -14,7 +14,7 @@ export async function POST(request: Request) {
     const validation = validateLoanInput(body);
     if (!validation.valid || !validation.data) {
       return NextResponse.json(
-        { error: validation.error || "Invalid loan data." },
+        { error: validation.error || "Invalid debt data." },
         { status: 400 }
       );
     }
@@ -23,7 +23,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ loan }, { status: 201 });
   } catch (err) {
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : "Failed to record loan." },
+      { error: err instanceof Error ? err.message : "Failed to record debt." },
       { status: 400 }
     );
   }

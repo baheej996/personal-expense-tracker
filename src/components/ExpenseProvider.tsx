@@ -345,7 +345,7 @@ export function ExpenseProvider({ children }: { children: React.ReactNode }) {
     async (id: string, payload: LoanInputPayload) => {
       const updated = await apiUpdateLoan(id, payload);
       setLoans((prev) => sortByDateDesc(prev.map((l) => (l.id === id ? updated : l))));
-      showToast("success", "Loan entry updated.");
+      showToast("success", "Debt entry updated.");
       return updated;
     },
     [showToast]
@@ -355,7 +355,7 @@ export function ExpenseProvider({ children }: { children: React.ReactNode }) {
     async (id: string) => {
       await apiDeleteLoan(id);
       setLoans((prev) => prev.filter((l) => l.id !== id));
-      showToast("success", "Loan entry deleted.");
+      showToast("success", "Debt entry deleted.");
     },
     [showToast]
   );

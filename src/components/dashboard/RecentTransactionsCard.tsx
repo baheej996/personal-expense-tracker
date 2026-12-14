@@ -164,7 +164,7 @@ export function RecentTransactionsCard({
                       {ln.description || title}
                     </p>
                     <p className="truncate text-xs text-slate-500">
-                      Loan • {title} • {formatDateDisplay(ln.date)}
+                      Debt • {title} • {formatDateDisplay(ln.date)}
                     </p>
                   </div>
                 </div>
@@ -177,7 +177,7 @@ export function RecentTransactionsCard({
                     type="button"
                     onClick={() => onEdit({ loan: ln })}
                     className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
-                    aria-label="Edit loan entry"
+                    aria-label="Edit debt entry"
                   >
                     <Pencil className="h-3.5 w-3.5" />
                   </button>

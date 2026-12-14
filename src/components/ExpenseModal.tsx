@@ -39,7 +39,7 @@ export function ExpenseModal() {
       : editingTransfer
         ? "Edit Transfer"
         : editingLoan
-          ? "Edit Loan Entry"
+          ? "Edit Debt Entry"
           : "Add Transaction";
 
   const modalKey =
@@ -71,7 +71,7 @@ export function ExpenseModal() {
             <p className="text-xs text-slate-500">
               {isEditing
                 ? "Update transaction details below"
-                : "Record an expense, income, transfer, or loan"}
+                : "Record an expense, income, transfer, or debt"}
             </p>
           </div>
           <button

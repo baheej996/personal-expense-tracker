@@ -64,7 +64,7 @@ export function TransactionFiltersBar({
             { value: "expense", label: "Expenses" },
             { value: "income", label: "Income" },
             { value: "transfer", label: "Transfers" },
-            { value: "loan", label: "Loans" },
+            { value: "loan", label: "Debts" },
           ] as const
         ).map((t) => {
           const active = typeFilter === t.value;

@@ -42,7 +42,7 @@ export function LoanFields({
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-2 gap-1.5" role="radiogroup" aria-label="Loan entry type">
+      <div className="grid grid-cols-2 gap-1.5" role="radiogroup" aria-label="Debt entry type">
         {LOAN_KINDS.map((k) => {
           const active = kind === k.value;
           return (

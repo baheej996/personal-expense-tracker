@@ -18,7 +18,7 @@ export async function PATCH(
     const validation = validateLoanInput(body);
     if (!validation.valid || !validation.data) {
       return NextResponse.json(
-        { error: validation.error || "Invalid loan data." },
+        { error: validation.error || "Invalid debt data." },
         { status: 400 }
       );
     }
@@ -27,7 +27,7 @@ export async function PATCH(
     return NextResponse.json({ loan });
   } catch (err) {
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : "Failed to update loan." },
+      { error: err instanceof Error ? err.message : "Failed to update debt." },
       { status: 400 }
     );
   }
@@ -48,7 +48,7 @@ export async function DELETE(
     return NextResponse.json({ ok: true });
   } catch (err) {
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : "Failed to delete loan." },
+      { error: err instanceof Error ? err.message : "Failed to delete debt." },
       { status: 400 }
     );
   }

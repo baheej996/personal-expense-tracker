@@ -210,7 +210,7 @@ export function validateLoanInput(input: unknown): {
 
   const kind = body.kind as LoanKind;
   if (!LOAN_KIND_VALUES.includes(kind)) {
-    return { valid: false, error: "Please choose what kind of loan entry this is." };
+    return { valid: false, error: "Please choose what kind of debt entry this is." };
   }
 
   const person =

@@ -25,7 +25,7 @@ export function LoansCard({ loans, onOpen }: LoansCardProps) {
     <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6 lg:col-span-12">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-base font-semibold text-slate-900">Loans &amp; Debts</h2>
+          <h2 className="text-base font-semibold text-slate-900">Debts</h2>
           <p className="text-xs text-slate-500">
             Money you lent or borrowed, and what is still outstanding
           </p>
@@ -68,7 +68,7 @@ export function LoansCard({ loans, onOpen }: LoansCardProps) {
       {summary.people.length === 0 ? (
         <div className="mt-4 flex items-center gap-3 rounded-lg border border-dashed border-slate-200 px-4 py-4 text-sm text-slate-500">
           <HandCoins className="h-5 w-5 shrink-0 text-amber-500" />
-          No loans yet. Use Lend or Borrow to start tracking money between you and others.
+          No debts yet. Use Lend or Borrow to start tracking money between you and others.
         </div>
       ) : (
         <div className="mt-4 divide-y divide-slate-100">
@@ -160,10 +160,10 @@ export function LoansCard({ loans, onOpen }: LoansCardProps) {
         )}
         {loans.length > 0 && (
           <Link
-            href="/loans"
+            href="/debts"
             className="inline-flex items-center gap-1 font-medium text-indigo-600 hover:text-indigo-700"
           >
-            Open Loans &amp; Debts
+            Open Debts
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         )}

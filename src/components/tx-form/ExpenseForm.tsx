@@ -461,7 +461,9 @@ export function ExpenseForm({
                   : txType === "loan"
                     ? loanKind === "repaid_to_me" || loanKind === "repaid_by_me"
                       ? "Record Repayment"
-                      : "Record Loan"
+                      : loanKind === "lent"
+                        ? "Record Lending"
+                        : "Record Borrowing"
                     : "Add Expense"}
         </button>
       </div>
