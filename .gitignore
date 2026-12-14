@@ -1,0 +1,28 @@
+# dependencies
+/node_modules
+
+# next.js build output
+/.next/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
+
+# local data (SQLite database, session secret)
+/data/
+
+# env files (contain secrets)
+.env*
+!.env.example
+
+# vercel
+.vercel
+
+# debug / OS
+npm-debug.log*
+.DS_Store
+Thumbs.db
+*.pem
+
+# stray file from a mistyped command
+/-w
