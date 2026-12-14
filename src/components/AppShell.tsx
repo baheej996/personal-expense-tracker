@@ -351,7 +351,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           }`}
         >
           <HandCoins className="h-4 w-4" />
-          Loans
+          Debts
         </Link>
         <Link
           href="/reports"
