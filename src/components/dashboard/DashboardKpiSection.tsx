@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   AlertTriangle,
@@ -14,6 +15,40 @@ import {
 } from "lucide-react";
 import { formatINR, formatMonthYear } from "@/lib/format";
 import type { MonthFinancialSummary } from "@/lib/finance";
+
+const LONG_PRESS_MS = 400;
+
+/** True only while the element is held down, after a short long-press delay. */
+function useHoldToReveal() {
+  const [revealed, setRevealed] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
+
+  const start = () => {
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setRevealed(true), LONG_PRESS_MS);
+  };
+  const stop = () => {
+    window.clearTimeout(timer.current);
+    setRevealed(false);
+  };
+
+  // The release event is lost if the user switches away mid-press.
+  useEffect(() => {
+    const hide = () => {
+      window.clearTimeout(timer.current);
+      setRevealed(false);
+    };
+    window.addEventListener("blur", hide);
+    document.addEventListener("visibilitychange", hide);
+    return () => {
+      window.clearTimeout(timer.current);
+      window.removeEventListener("blur", hide);
+      document.removeEventListener("visibilitychange", hide);
+    };
+  }, []);
+
+  return { revealed, start, stop };
+}
 
 interface DashboardKpiSectionProps {
   financials: MonthFinancialSummary;
@@ -34,9 +69,32 @@ export function DashboardKpiSection({
   allocPct,
   savingsPct,
 }: DashboardKpiSectionProps) {
+  const { revealed, start, stop } = useHoldToReveal();
+  const veil = `transition-[filter] duration-150 ${revealed ? "" : "blur-md"}`;
+
   return (
     <>
-      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-2 lg:grid-cols-4 sm:gap-4">
+      <div
+        role="group"
+        aria-label="Financial summary, press and hold to reveal amounts"
+        title="Press and hold to reveal"
+        tabIndex={0}
+        onPointerDown={(e) => {
+          if (e.isPrimary && e.button === 0) start();
+        }}
+        onPointerUp={stop}
+        onPointerCancel={stop}
+        onPointerLeave={stop}
+        onContextMenu={(e) => e.preventDefault()}
+        onKeyDown={(e) => {
+          if (e.key !== " " && e.key !== "Enter") return;
+          e.preventDefault();
+          if (!e.repeat) start();
+        }}
+        onKeyUp={stop}
+        onBlur={stop}
+        className="grid cursor-pointer select-none grid-cols-2 gap-2.5 rounded-xl [-webkit-touch-callout:none] sm:grid-cols-2 lg:grid-cols-4 sm:gap-4"
+      >
         <div className="rounded-xl border border-indigo-200/90 bg-indigo-50/45 p-3 shadow-xs ring-1 ring-indigo-500/10 sm:p-5">
           <div className="flex items-center justify-between gap-1.5 sm:gap-2">
             <span className="text-[10px] font-semibold uppercase tracking-wider text-indigo-700 sm:text-xs">
@@ -47,7 +105,7 @@ export function DashboardKpiSection({
             </div>
           </div>
           <p
-            className={`tabular-nums mt-1.5 truncate text-lg font-bold tracking-tight sm:mt-2 sm:text-3xl ${
+            className={`tabular-nums mt-1.5 truncate text-lg font-bold tracking-tight sm:mt-2 sm:text-3xl ${veil} ${
               financials.availableBalance < 0
                 ? "text-rose-600"
                 : "text-slate-900"
@@ -56,7 +114,7 @@ export function DashboardKpiSection({
             {financials.availableBalance < 0 ? "-" : ""}
             {formatINR(Math.abs(financials.availableBalance))}
           </p>
-          <p className="mt-1 flex flex-wrap items-center gap-x-1.5 text-[10px] leading-snug text-slate-600 tabular-nums sm:mt-1.5 sm:text-[11px]">
+          <p className={`mt-1 flex flex-wrap items-center gap-x-1.5 text-[10px] leading-snug text-slate-600 tabular-nums sm:mt-1.5 sm:text-[11px] ${veil}`}>
             <span>Main {formatINR(financials.mainBalance)}</span>
             <span className="hidden sm:inline">•</span>
             <span>Savings {formatINR(financials.savingsBalance)}</span>
@@ -72,10 +130,10 @@ export function DashboardKpiSection({
               <TrendingUp className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             </div>
           </div>
-          <p className="tabular-nums mt-1.5 truncate text-lg font-bold tracking-tight text-emerald-700 sm:mt-2 sm:text-3xl">
+          <p className={`tabular-nums mt-1.5 truncate text-lg font-bold tracking-tight text-emerald-700 sm:mt-2 sm:text-3xl ${veil}`}>
             {formatINR(financials.totalIncome)}
           </p>
-          <div className="mt-1 flex flex-wrap items-center gap-1 text-[10px] text-slate-500 sm:mt-1.5 sm:gap-2 sm:text-[11px]">
+          <div className={`mt-1 flex flex-wrap items-center gap-1 text-[10px] text-slate-500 sm:mt-1.5 sm:gap-2 sm:text-[11px] ${veil}`}>
             <span>
               {financials.incomeCount}{" "}
               {financials.incomeCount === 1 ? "entry" : "entries"}
@@ -108,10 +166,10 @@ export function DashboardKpiSection({
               <TrendingDown className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             </div>
           </div>
-          <p className="tabular-nums mt-1.5 truncate text-lg font-bold tracking-tight text-slate-900 sm:mt-2 sm:text-3xl">
+          <p className={`tabular-nums mt-1.5 truncate text-lg font-bold tracking-tight text-slate-900 sm:mt-2 sm:text-3xl ${veil}`}>
             {formatINR(financials.totalExpenses)}
           </p>
-          <div className="mt-1 flex flex-wrap items-center gap-1 text-[10px] text-slate-500 sm:mt-1.5 sm:gap-2 sm:text-[11px]">
+          <div className={`mt-1 flex flex-wrap items-center gap-1 text-[10px] text-slate-500 sm:mt-1.5 sm:gap-2 sm:text-[11px] ${veil}`}>
             <span>
               {financials.expenseCount}{" "}
               {financials.expenseCount === 1 ? "expense" : "expenses"}
@@ -145,13 +203,13 @@ export function DashboardKpiSection({
               <PiggyBank className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             </div>
           </div>
-          <p className="tabular-nums mt-1.5 truncate text-lg font-bold tracking-tight text-slate-900 sm:mt-2 sm:text-3xl">
+          <p className={`tabular-nums mt-1.5 truncate text-lg font-bold tracking-tight text-slate-900 sm:mt-2 sm:text-3xl ${veil}`}>
             {financials.monthlySavingsActual < 0 ? "-" : ""}
             {formatINR(Math.abs(financials.monthlySavingsActual))}
           </p>
           {financials.monthlySavingsTarget &&
           financials.monthlySavingsTarget > 0 ? (
-            <div className="mt-1.5 space-y-1 sm:mt-2">
+            <div className={`mt-1.5 space-y-1 sm:mt-2 ${veil}`}>
               <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
                 <div
                   className="h-full rounded-full bg-emerald-500 transition-all"
@@ -164,7 +222,7 @@ export function DashboardKpiSection({
               </p>
             </div>
           ) : (
-            <p className="mt-1 text-[10px] leading-snug text-slate-400 sm:mt-1.5 sm:text-[11px]">
+            <p className={`mt-1 text-[10px] leading-snug text-slate-400 sm:mt-1.5 sm:text-[11px] ${veil}`}>
               Net surplus:{" "}
               <span className="tabular-nums font-medium text-slate-600">
                 {formatINR(financials.monthlySurplus)}
