@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import {
   AlertTriangle,
@@ -50,6 +50,49 @@ function useHoldToReveal() {
   return { revealed, start, stop };
 }
 
+/** Blurs content inside a RevealCard until that card is held down. */
+const veil =
+  "transition-[filter] duration-150 blur-md group-data-[revealed=true]/reveal:blur-none";
+
+function RevealCard({
+  label,
+  className,
+  children,
+}: {
+  label: string;
+  className: string;
+  children: ReactNode;
+}) {
+  const { revealed, start, stop } = useHoldToReveal();
+
+  return (
+    <div
+      role="group"
+      aria-label={`${label}, press and hold to reveal`}
+      title="Press and hold to reveal"
+      tabIndex={0}
+      data-revealed={revealed}
+      onPointerDown={(e) => {
+        if (e.isPrimary && e.button === 0) start();
+      }}
+      onPointerUp={stop}
+      onPointerCancel={stop}
+      onPointerLeave={stop}
+      onContextMenu={(e) => e.preventDefault()}
+      onKeyDown={(e) => {
+        if (e.key !== " " && e.key !== "Enter") return;
+        e.preventDefault();
+        if (!e.repeat) start();
+      }}
+      onKeyUp={stop}
+      onBlur={stop}
+      className={`group/reveal cursor-pointer select-none [-webkit-touch-callout:none] ${className}`}
+    >
+      {children}
+    </div>
+  );
+}
+
 interface DashboardKpiSectionProps {
   financials: MonthFinancialSummary;
   prevYear: number;
@@ -69,33 +112,11 @@ export function DashboardKpiSection({
   allocPct,
   savingsPct,
 }: DashboardKpiSectionProps) {
-  const { revealed, start, stop } = useHoldToReveal();
-  const veil = `transition-[filter] duration-150 ${revealed ? "" : "blur-md"}`;
 
   return (
     <>
-      <div
-        role="group"
-        aria-label="Financial summary, press and hold to reveal amounts"
-        title="Press and hold to reveal"
-        tabIndex={0}
-        onPointerDown={(e) => {
-          if (e.isPrimary && e.button === 0) start();
-        }}
-        onPointerUp={stop}
-        onPointerCancel={stop}
-        onPointerLeave={stop}
-        onContextMenu={(e) => e.preventDefault()}
-        onKeyDown={(e) => {
-          if (e.key !== " " && e.key !== "Enter") return;
-          e.preventDefault();
-          if (!e.repeat) start();
-        }}
-        onKeyUp={stop}
-        onBlur={stop}
-        className="grid cursor-pointer select-none grid-cols-2 gap-2.5 rounded-xl [-webkit-touch-callout:none] sm:grid-cols-2 lg:grid-cols-4 sm:gap-4"
-      >
-        <div className="rounded-xl border border-indigo-200/90 bg-indigo-50/45 p-3 shadow-xs ring-1 ring-indigo-500/10 sm:p-5">
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-2 lg:grid-cols-4 sm:gap-4">
+        <RevealCard label="Available Balance" className="rounded-xl border border-indigo-200/90 bg-indigo-50/45 p-3 shadow-xs ring-1 ring-indigo-500/10 sm:p-5">
           <div className="flex items-center justify-between gap-1.5 sm:gap-2">
             <span className="text-[10px] font-semibold uppercase tracking-wider text-indigo-700 sm:text-xs">
               Available Balance
@@ -119,9 +140,9 @@ export function DashboardKpiSection({
             <span className="hidden sm:inline">•</span>
             <span>Savings {formatINR(financials.savingsBalance)}</span>
           </p>
-        </div>
+        </RevealCard>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-xs sm:p-5">
+        <RevealCard label="Monthly Income" className="rounded-xl border border-slate-200 bg-white p-3 shadow-xs sm:p-5">
           <div className="flex items-center justify-between gap-1.5 sm:gap-2">
             <span className="text-[11px] font-medium text-slate-500 sm:text-xs">
               Monthly Income
@@ -155,9 +176,9 @@ export function DashboardKpiSection({
               </span>
             )}
           </div>
-        </div>
+        </RevealCard>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-xs sm:p-5">
+        <RevealCard label="Monthly Expenses" className="rounded-xl border border-slate-200 bg-white p-3 shadow-xs sm:p-5">
           <div className="flex items-center justify-between gap-1.5 sm:gap-2">
             <span className="text-[11px] font-medium text-slate-500 sm:text-xs">
               Monthly Expenses
@@ -192,9 +213,9 @@ export function DashboardKpiSection({
               </span>
             )}
           </div>
-        </div>
+        </RevealCard>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-xs sm:p-5">
+        <RevealCard label="Monthly Savings" className="rounded-xl border border-slate-200 bg-white p-3 shadow-xs sm:p-5">
           <div className="flex items-center justify-between gap-1.5 sm:gap-2">
             <span className="text-[11px] font-medium text-slate-500 sm:text-xs">
               Monthly Savings
@@ -229,7 +250,7 @@ export function DashboardKpiSection({
               </span>
             </p>
           )}
-        </div>
+        </RevealCard>
       </div>
 
       <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
